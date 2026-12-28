@@ -1,0 +1,145 @@
+{
+ "config_sha256": "dca57c4873dc21649581bb5ce9ac039a6aae328365865c731fff56845c23cd94",
+ "evidence": {
+  "config_sha256": "dca57c4873dc21649581bb5ce9ac039a6aae328365865c731fff56845c23cd94",
+  "inputs": {
+   "description": "Record and retrieve source-backed memory for coding agents on your own machine, with setup for eight harnesses.",
+   "icon_sha256": "4e650e4cce83be097fd75e0a779a994718e499637f71764e531187004a80c06c",
+   "language": "Python",
+   "license": "NOASSERTION",
+   "override_sha256": "62847ac0bb2457a8b3bf0a8d61b946766d3a071f247c702e757bf9a495b92764",
+   "owner": "Jev-Engineering",
+   "repo": "jev-context-fabric",
+   "topics": [
+    "agent-memory",
+    "cli",
+    "coding-agents",
+    "complete-tech-ai-research",
+    "context-pruning",
+    "jev",
+    "python"
+   ],
+   "type": "cli",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "b1e2688e1046795b8e33ae5bc4fd797c8a0f694874af6c14f3f5b86b35ea8c67"
+   },
+   "assets/banner.jpg": {
+    "sha256": "2f153d929ee9c86d84d681b3ea2e4fe57c40cd5bc0260015843c8325f4b50ebf"
+   },
+   "docs/images/banner.png": {
+    "sha256": "e6d65de0f3808546ac339fb7ee47505095471e36286e44fb2fd317a1d4c1a665"
+   },
+   "docs/images/card.svg": {
+    "sha256": "73e3f2721ea38537d2f0b29caaa4c2e9dea2286dffca82060d3a09a6e1066e91"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "38b020b982883625da260116a27e4829771f84a6fd04ddce7e13eb31ef84e2ae",
+ "inputs": {
+  "description": "Record and retrieve source-backed memory for coding agents on your own machine, with setup for eight harnesses.",
+  "icon_sha256": "4e650e4cce83be097fd75e0a779a994718e499637f71764e531187004a80c06c",
+  "language": "Python",
+  "license": "NOASSERTION",
+  "override_sha256": "62847ac0bb2457a8b3bf0a8d61b946766d3a071f247c702e757bf9a495b92764",
+  "owner": "Jev-Engineering",
+  "repo": "jev-context-fabric",
+  "topics": [
+   "agent-memory",
+   "cli",
+   "coding-agents",
+   "complete-tech-ai-research",
+   "context-pruning",
+   "jev",
+   "python"
+  ],
+  "type": "cli",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 136273,
+   "chips": [
+    {
+     "box": [
+      520,
+      243.0,
+      176.9,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "Eight harnesses"
+    },
+    {
+     "box": [
+      708.9,
+      243.0,
+      141.0,
+      38
+     ],
+     "kind": "attr",
+     "source": "manifest",
+     "text": "Python 3.11+"
+    },
+    {
+     "box": [
+      861.9,
+      243.0,
+      191.5,
+      38
+     ],
+     "kind": "attr",
+     "source": "manifest",
+     "text": "No dependencies"
+    }
+   ],
+   "fingerprint": "38b020b982883625da260116a27e4829771f84a6fd04ddce7e13eb31ef84e2ae",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1378004522,
+   "scale": 2,
+   "sha256": "e6d65de0f3808546ac339fb7ee47505095471e36286e44fb2fd317a1d4c1a665"
+  },
+  "card.svg": {
+   "bytes": 33708,
+   "fingerprint": "38b020b982883625da260116a27e4829771f84a6fd04ddce7e13eb31ef84e2ae",
+   "repository_id": 1378004522,
+   "sha256": "73e3f2721ea38537d2f0b29caaa4c2e9dea2286dffca82060d3a09a6e1066e91"
+  }
+ },
+ "provenance": {
+  "fingerprint": "38b020b982883625da260116a27e4829771f84a6fd04ddce7e13eb31ef84e2ae",
+  "first_run_at": "2026-12-28T23:45:45Z",
+  "last_changed_at": "2026-12-28T23:47:25Z",
+  "last_run_at": "2026-12-28T23:47:25Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 3,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "assets/banner.jpg",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "Jev-Engineering/jev-context-fabric",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
