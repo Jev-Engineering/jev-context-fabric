@@ -35,7 +35,7 @@ Nothing is summarized away. Nothing leaves the machine unless you say so.
 Agents forget. The usual fix is compaction: a model rewrites your history into a summary, and the original bytes are gone. This package takes the other road. It **captures canonical text, hashes it, and retrieves budgeted excerpts on demand** — so the agent can page evidence back in instead of trusting a lossy paraphrase of itself.
 
 <table>
-<tr><th align="left" width="50%">✅ What the code actually does</th><th align="left" width="50%">🚫 What it does not do</th></tr>
+<tr><th align="left" width="50%">What the code does</th><th align="left" width="50%">What it does not do</th></tr>
 <tr valign="top"><td>
 
 - Stores canonical captured text + SHA-256 in local SQLite
@@ -102,7 +102,7 @@ python3 install.py --uninstall                        # guarded, hash-checked re
 
 Restart affected sessions afterward. Host MCP permissions and hook approvals still apply — the installer never disables an approval prompt or overrides an existing deny list.
 
-### ⚠️ Verify your workspace binding first
+### Verify your workspace binding first
 
 Native hooks read their worktree from the native event. **An MCP process is instead bound to the directory the host launches it in**, and some hosts launch MCP servers outside your repository.
 
@@ -165,15 +165,15 @@ Implemented surfaces — not a claim that every feature has been exercised in a 
 | Target | Installed entry points | Active pruning |
 |:--|:--|:--|
 | **OpenClaw** | Local native plugin · authorized prompt enrichment · tool/result capture · native memory tools | — *retrieval/capture only* |
-| **Hermes** | MCP · shell lifecycle hooks · per-user-turn retrieval · skill file | ✅ *only* as a [jev-bus](#coexisting-with-jev-prune-kit) stage |
-| **OpenCode V1** | MCP · native message/system transforms · prompt/tool hooks · `/prune` preview · **jev-bus carrier** | ✅ persisted active-message view |
-| **OpenCode V2** | MCP · `context` + `execute.after` plugin hooks · `/prune` preview · **jev-bus carrier** | ✅ persisted active-message view |
+| **Hermes** | MCP · shell lifecycle hooks · per-user-turn retrieval · skill file | Yes, only as a [jev-bus](#coexisting-with-jev-prune-kit) stage |
+| **OpenCode V1** | MCP · native message/system transforms · prompt/tool hooks · `/prune` preview · **jev-bus carrier** | Yes, persisted active-message view |
+| **OpenCode V2** | MCP · `context` + `execute.after` plugin hooks · `/prune` preview · **jev-bus carrier** | Yes, persisted active-message view |
 | **Codex** | MCP · `SessionStart` · `UserPromptSubmit` · tool and stop hooks · skill file | — *preview reports unsupported* |
 | **Claude Code** | MCP · session/prompt/tool/stop hooks · skill · `/prune` preview | — *preview reports unsupported* |
 | **Gemini CLI** | MCP · skill file | — *no lifecycle capture* |
 | **Cursor** | MCP · skill file | — *no lifecycle capture* |
 | **Copilot CLI** | MCP · skill file | — *no lifecycle capture* |
-| **Pi** | — *no adapter of its own* | ✅ *only* as a [jev-bus](#coexisting-with-jev-prune-kit) stage |
+| **Pi** | — *no adapter of its own* | Yes, only as a [jev-bus](#coexisting-with-jev-prune-kit) stage |
 | *Any other agent* | Generic MCP template · stdio JSON bridge · loopback API · example adapter | Bridge can return an approved view; the caller must use it |
 
 OpenCode defaults to **V1** when no installed version is detectable. Select the separately implemented V2 API with `--opencode-api v2`. Switching families requires removing the previous integration first, so two loaders are never installed at once.
@@ -230,14 +230,14 @@ Hydration is redacted by default. `--verbatim` is an explicit, **CLI-only** oper
 
 | Tool | Purpose | Read-only |
 |:--|:--|:-:|
-| `jev_status` | Inspect workspace and captured sessions | ✅ |
+| `jev_status` | Inspect workspace and captured sessions | Yes |
 | `jev_capture` | Capture supplied source text | |
-| `jev_retrieve` | Retrieve source-backed evidence within a budget | ✅ |
-| `jev_page_fault` | Ask for missing evidence *by meaning*, not by filename | ✅ |
-| `jev_hydrate` | Read another redacted page of a stored source | ✅ |
+| `jev_retrieve` | Retrieve source-backed evidence within a budget | Yes |
+| `jev_page_fault` | Ask for missing evidence *by meaning*, not by filename | Yes |
+| `jev_hydrate` | Read another redacted page of a stored source | Yes |
 | `jev_pin` | Pin or unpin a captured source | |
 | `jev_prune_plan` | Preview pruning — never applies it | |
-| `jev_feature` | Inspect cached typed answers and distributions | ✅ |
+| `jev_feature` | Inspect cached typed answers and distributions | Yes |
 
 All eight are available over MCP. The OpenClaw native plugin exposes `jev_status`, `jev_retrieve`, and `jev_hydrate`, with its hooks supplying automatic capture for eligible local runs.
 
@@ -288,7 +288,7 @@ This is the distinction the whole package is built around.
 |:--|:--|:--|
 | Mechanism | Excludes messages from an **active view** | A model **summarizes** the transcript |
 | Originals | Canonical bytes stay in SQLite | Original meaning is rewritten away |
-| Reversible | ✅ `prune-reset` restores the view | ❌ |
+| Reversible | `prune-reset` restores the view | No |
 | Who approves | **You**, at the local CLI | Automatic or host-triggered |
 | Owned by | This package | **Entirely your host — untouched** |
 
@@ -328,7 +328,7 @@ wanted OpenCode's `experimental.chat.messages.transform` and both wanted `/prune
 **jev-bus** settles that: one **carrier** per host owns the hook, every other package runs as
 an ordered **stage** inside it.
 
-```
+```text
 OpenCode ── carrier: jev-context-fabric (this package: V1 + V2)
 Pi       ── carrier: jev-prune-kit      (sole Pi adapter)
 Hermes   ── carrier: jev-prune-kit      (real request middleware)
@@ -435,6 +435,10 @@ Original code is **MIT** licensed. Vendored configuration parsers keep their ori
 **v0.1.0 · alpha reference implementation · 2026-09-20**
 
 </div>
+
+## License
+
+The original code is available under the [MIT License](LICENSE). Vendored dependencies retain their own licenses; see [THIRD_PARTY_NOTICES.json](THIRD_PARTY_NOTICES.json) and [`licenses/`](licenses/).
 
 <!-- showcase:credit:start -->
 <!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->

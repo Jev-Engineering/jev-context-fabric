@@ -1,5 +1,5 @@
 {
- "config_sha256": "dca57c4873dc21649581bb5ce9ac039a6aae328365865c731fff56845c23cd94",
+ "config_sha256": "49c38d02734507c6293afc1c3f4fec704969d03c9bd1df4b1661dd924e1b857a",
  "evidence": {
   "config_sha256": "dca57c4873dc21649581bb5ce9ac039a6aae328365865c731fff56845c23cd94",
   "inputs": {
@@ -41,7 +41,7 @@
   "scope": "recorded-outputs",
   "version": 1
  },
- "fingerprint": "38b020b982883625da260116a27e4829771f84a6fd04ddce7e13eb31ef84e2ae",
+ "fingerprint": "d3f03bd14dd5ffdc3ba5b880a2f0f09f75731bb0b61dc5b934bdbf5948d91d7d",
  "inputs": {
   "description": "Record and retrieve source-backed memory for coding agents on your own machine, with setup for eight harnesses.",
   "icon_sha256": "4e650e4cce83be097fd75e0a779a994718e499637f71764e531187004a80c06c",
@@ -100,7 +100,7 @@
      "text": "No dependencies"
     }
    ],
-   "fingerprint": "38b020b982883625da260116a27e4829771f84a6fd04ddce7e13eb31ef84e2ae",
+   "fingerprint": "d3f03bd14dd5ffdc3ba5b880a2f0f09f75731bb0b61dc5b934bdbf5948d91d7d",
    "icon_source": "repo",
    "px": [
     2560,
@@ -112,7 +112,7 @@
   },
   "card.svg": {
    "bytes": 33708,
-   "fingerprint": "38b020b982883625da260116a27e4829771f84a6fd04ddce7e13eb31ef84e2ae",
+   "fingerprint": "d3f03bd14dd5ffdc3ba5b880a2f0f09f75731bb0b61dc5b934bdbf5948d91d7d",
    "repository_id": 1378004522,
    "sha256": "73e3f2721ea38537d2f0b29caaa4c2e9dea2286dffca82060d3a09a6e1066e91"
   }
